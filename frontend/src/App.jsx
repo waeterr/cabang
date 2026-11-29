@@ -6,8 +6,10 @@ import VerifiedRoute from './components/VerifiedRoute';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import VerificationPending from './pages/VerificationPending';
+import ForgotPassword from './pages/auth/ForgotPassword';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
+import ResetPassword from './pages/auth/ResetPassword';
 import AdminDashboard from './pages/admin/Dashboard';
 import VerifyKTM from './pages/admin/VerifyKTM';
 import AdminReports from './pages/admin/AdminReports';
@@ -45,6 +47,22 @@ function App() {
         element={(
           <GuestRoute>
             <Register />
+          </GuestRoute>
+        )}
+      />
+      <Route
+        path="/forgot-password"
+        element={(
+          <GuestRoute>
+            <ForgotPassword />
+          </GuestRoute>
+        )}
+      />
+      <Route
+        path="/reset-password"
+        element={(
+          <GuestRoute>
+            <ResetPassword />
           </GuestRoute>
         )}
       />

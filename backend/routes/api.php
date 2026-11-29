@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\Admin\UserController;
+use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ClaimController;
@@ -25,7 +26,9 @@ Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 've
 
 // Authentication routes
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,15');
+Route::post('/forgot-password', [ResetPasswordController::class, 'sendLink'])->middleware('throttle:3,10');
+Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->middleware('throttle:5,15');
 
 // Public routes
 Route::get('/categories', [CategoryController::class, 'index']);

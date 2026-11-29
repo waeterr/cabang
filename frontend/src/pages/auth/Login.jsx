@@ -42,7 +42,7 @@ const Login = () => {
       const { user, token } = await login(formData);
 
       setAuth(user, token);
-      toast.success(`Welcome back, ${user.name}!`);
+      toast.success(`Selamat datang kembali, ${user.name}!`);
 
       if (user.role === 'admin') {
         navigate('/admin/dashboard');
@@ -52,7 +52,7 @@ const Login = () => {
         navigate('/verification-pending');
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Login failed. Please try again.');
+      toast.error(error.response?.data?.message || 'Gagal masuk. Silakan coba lagi.');
     } finally {
       setIsLoading(false);
     }
@@ -64,7 +64,7 @@ const Login = () => {
 
       <Link to="/" className="auth-back-link">
         <ArrowRight size={20} style={{ transform: 'rotate(180deg)' }} />
-        <span>Back to Home</span>
+        <span>Kembali ke Beranda</span>
       </Link>
 
       <div className="auth-container">
@@ -83,14 +83,14 @@ const Login = () => {
             >
               <LogIn size={32} />
             </motion.div>
-            <h1 className="auth-title">Welcome Back</h1>
-            <p className="auth-subtitle">Sign in to continue to CaBang</p>
+            <h1 className="auth-title">Selamat Datang Kembali</h1>
+            <p className="auth-subtitle">Masuk untuk melanjutkan ke CaBang</p>
           </div>
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">
               <label htmlFor="email" className="form-label">
-                Email Address
+                Alamat Email
               </label>
               <div className="input-wrapper">
                 <Mail className="input-icon" size={18} />
@@ -100,7 +100,7 @@ const Login = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="you@students.undip.ac.id"
+                  placeholder="nama@students.undip.ac.id"
                   className="form-input"
                   required
                   autoComplete="email"
@@ -110,7 +110,7 @@ const Login = () => {
 
             <div className="form-group">
               <label htmlFor="password" className="form-label">
-                Password
+                Kata Sandi
               </label>
               <div className="input-wrapper">
                 <Lock className="input-icon" size={18} />
@@ -120,12 +120,18 @@ const Login = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
+                  placeholder="Masukkan kata sandi"
                   className="form-input"
                   required
                   autoComplete="current-password"
                 />
               </div>
+            </div>
+
+            <div className="auth-inline-row">
+              <Link to="/forgot-password" className="auth-link auth-inline-link">
+                Lupa kata sandi?
+              </Link>
             </div>
 
             <button
@@ -134,10 +140,10 @@ const Login = () => {
               disabled={isLoading}
             >
               {isLoading ? (
-                <span>Signing in...</span>
+                <span>Sedang masuk...</span>
               ) : (
                 <>
-                  <span>Sign In</span>
+                  <span>Masuk</span>
                   <ArrowRight size={18} />
                 </>
               )}
@@ -146,9 +152,9 @@ const Login = () => {
 
           <div className="auth-footer">
             <p className="auth-footer-text">
-              Don't have an account?{' '}
+              Belum punya akun?{' '}
               <Link to="/register" className="auth-link">
-                Create one
+                Daftar sekarang
               </Link>
             </p>
           </div>
@@ -161,9 +167,9 @@ const Login = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <h2 className="info-title">
-            Lost & Found
+            Barang Hilang
             <br />
-            <span className="text-gradient">Made Simple</span>
+            <span className="text-gradient">Lebih Mudah</span>
           </h2>
           <p className="info-description">
             CaBang membantu Anda menemukan kembali barang hilang dengan cepat dan mudah.
@@ -172,15 +178,15 @@ const Login = () => {
           <div className="info-features">
             <div className="info-feature">
               <div className="feature-dot" />
-              <span>Quick item reporting</span>
+              <span>Pelaporan barang cepat</span>
             </div>
             <div className="info-feature">
               <div className="feature-dot" />
-              <span>Real-time notifications</span>
+              <span>Notifikasi status laporan</span>
             </div>
             <div className="info-feature">
               <div className="feature-dot" />
-              <span>Secure verification</span>
+              <span>Verifikasi KTM yang aman</span>
             </div>
           </div>
         </motion.div>
